@@ -1,0 +1,15 @@
+bin/
+obj/
+artifacts/
+TestResults/
+.vs/
+.idea/
+*.user
+*.suo
+*.binlog
+*.log
+.env
+.env.*
+*.pfx
+.claude/settings.local.json
+CLAUDE.local.md

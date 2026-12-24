@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, develop]
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check branch and title
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+          SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|docs|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: .+'
+          if [[ ! "$TITLE" =~ $pattern ]]; then
+            echo "::error::Use a Conventional Commits title, such as 'feat(clock): add 24-hour format'."
+            exit 1
+          fi
+          if [[ "$BASE" == main ]] && { [[ "$SAME_REPO" != true ]] || [[ "$HEAD" != develop && "$HEAD" != hotfix/* ]]; }; then
+            echo "::error::Only develop and hotfix/* can be merged into main."
+            exit 1
+          fi
+
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Look for a solution
+        id: solution
+        shell: bash
+        run: |
+          if compgen -G '*.sln' > /dev/null || compgen -G '*.slnx' > /dev/null; then
+            echo 'found=true' >> "$GITHUB_OUTPUT"
+          elif [[ -d src ]]; then
+            echo '::error::src exists but there is no solution at the repository root.'
+            exit 1
+          else
+            echo '::notice::No code yet; nothing was built or tested.'
+          fi
+
+      - uses: actions/setup-dotnet@v5
+        if: steps.solution.outputs.found == 'true'
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Check formatting, build and test
+        if: steps.solution.outputs.found == 'true'
+        shell: bash
+        run: |
+          dotnet format --verify-no-changes
+          dotnet build --configuration Release
+          dotnet test --configuration Release --no-build

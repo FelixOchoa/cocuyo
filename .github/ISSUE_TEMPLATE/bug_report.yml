@@ -1,0 +1,19 @@
+name: Bug report
+description: Something does not work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Remove personal data from text and screenshots. Do not report vulnerabilities here.
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce }
+    validations: { required: true }
+  - type: textarea
+    id: result
+    attributes: { label: Expected and actual result }
+    validations: { required: true }
+  - type: input
+    id: environment
+    attributes: { label: "Cocuyo version, Windows build and display scaling" }
+    validations: { required: true }
