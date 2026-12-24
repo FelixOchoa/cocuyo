@@ -17,8 +17,9 @@ Add new decisions at the end. To change one, add an entry that replaces it.
 | D11 | 2026-12-24 | `main` and `develop` change only through pull requests | Every change is reviewed and checked |
 | D12 | 2026-12-24 | Felix approves pull requests opened by others; pull requests opened by Felix need no approval | Felix owns the project |
 | D13 | 2026-12-24 | License the project under GPL-3.0 | Distributed modified versions must remain open |
+| D14 | 2026-12-24 | Keep WPF, with a `Windows.UI.Composition` backdrop for the glass (confirms D01) | The [prototype](../prototypes/glass-dock/README.md) matched the design at no measurable idle cost |
 
 ## Open
 
 - Minimum supported Windows 11 build.
-- Whether WPF remains after the glass prototype.
+- Glass behavior at 150% scaling and with Windows transparency effects off.
