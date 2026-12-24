@@ -54,3 +54,9 @@ Allowed types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`,
 - Idle CPU and memory were measured when relevant.
 - Documentation is up to date.
 - Felix approved the change, unless Felix opened the pull request.
+
+## License
+
+By contributing, you agree that your contribution is licensed under the
+[GNU General Public License v3.0](LICENSE), the license of this project. Only
+submit work that you have the right to license this way.
