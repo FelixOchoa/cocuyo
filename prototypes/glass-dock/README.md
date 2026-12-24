@@ -18,6 +18,10 @@ Captures, taken over the same scene:
 ![System](captures/system.png)
 ![Translucent](captures/translucent.png)
 
+At 150% scaling, `composition` keeps its size, position, corners and sharpness:
+
+![Composition at 150%](captures/composition-150.png)
+
 ## Measurements
 
 Windows 11 build 26300, Ryzen 7 5700G, RTX 3060, 1920x1080 at 120 Hz, 100%
@@ -48,7 +52,8 @@ documented Windows APIs, and added no measurable idle cost.
 
 ## Not verified
 
-- 150% scaling, moving between monitors and resolution changes.
+- Changing the scaling or resolution while the dock is running, and moving between
+  monitors. The 150% test started the dock after the change.
 - Integrated or older GPUs, and laptops on battery.
 - Behavior when transparency effects are off in Windows. A solid fallback is needed.
 - Animating the size of the backdrop and the WPF window together.

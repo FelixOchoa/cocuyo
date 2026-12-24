@@ -22,4 +22,4 @@ Add new decisions at the end. To change one, add an entry that replaces it.
 ## Open
 
 - Minimum supported Windows 11 build.
-- Glass behavior at 150% scaling and with Windows transparency effects off.
+- Glass fallback when Windows transparency effects are off.
