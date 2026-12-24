@@ -29,3 +29,7 @@ integrations.
 
 C#, WPF and .NET 10, on Windows 11. The glass prototype may lead us to revisit
 WPF; see [the decision log](docs/decisions.md).
+
+## License
+
+Cocuyo is licensed under the [GNU General Public License v3.0](LICENSE).
